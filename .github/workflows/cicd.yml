@@ -11,17 +11,20 @@ jobs:
         run: echo "Code get clone"
         
   build:
+    needs: [code]
     runs-on: ubuntu-latest
     steps:
       - name: Code get build using Docker
         run: echo "Code get build on Docker"
         
   test:
+    needs: [build]
     runs-on: ubuntu-latest
     steps:
       - name: Test the code on pytest
         run: echo "Code get test on pytest"
   deploy:
+    needs: [build,test]
     runs-on: ubuntu-latest
     steps:
       - name: Deployed on ubuntu

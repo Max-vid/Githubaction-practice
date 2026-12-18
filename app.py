@@ -1,6 +1,7 @@
-#This code is from londheshubham
-#This is flask app what
+# This code is from londheshubham
+# This is flask app what
 from flask import Flask, render_template
+
 app = Flask(__name__)
 
 
